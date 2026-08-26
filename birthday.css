@@ -76,8 +76,8 @@ body{
 }
 .endCard.is-in{ opacity:1; visibility:visible; transform:scale(1); pointer-events:auto; }
 .endCard__letter{
-  position:relative; z-index:2; width:min(88vw,820px); height:min(80vh,700px);
-  padding:clamp(22px,4vw,46px) clamp(22px,5vw,64px);
+  position:relative; z-index:2; width:min(90vw,860px); height:min(84vh,720px);
+  padding:clamp(24px,4.2vw,48px) clamp(24px,5.2vw,72px);
   border:1px solid rgba(141,55,81,.28); background:rgba(255,249,243,.74);
   box-shadow:0 24px 80px rgba(113,37,63,.2), inset 0 0 0 8px rgba(255,255,255,.16);
   backdrop-filter:blur(2px);
@@ -85,7 +85,7 @@ body{
 .endCard__letter::before,.endCard__letter::after{ content:""; position:absolute; pointer-events:none; border:1px solid rgba(180,86,102,.2); }
 .endCard__letter::before{ inset:12px; }
 .endCard__letter::after{ inset:18px; border-style:dashed; opacity:.55; }
-.endCard__scroll{ position:relative; z-index:1; height:100%; overflow:auto; scrollbar-width:thin; scrollbar-color:rgba(158,63,92,.38) transparent; padding:4px 12px 8px 4px; }
+.endCard__scroll{ position:relative; z-index:1; height:100%; max-width:700px; margin:0 auto; overflow-y:auto; overflow-x:hidden; scrollbar-width:thin; scrollbar-color:rgba(158,63,92,.38) transparent; padding:4px 16px 12px 4px; }
 .endCard__scroll > *{ opacity:0; transform:translateY(16px); animation:letterLine .72s var(--line-delay,0s) cubic-bezier(.2,.7,.2,1) forwards; }
 .endCard__scroll > :nth-child(1){ --line-delay:.25s; }
 .endCard__scroll > :nth-child(2){ --line-delay:.55s; }
@@ -626,12 +626,12 @@ body{
   .wish__eyebrow,.wish__sub{ font-size:clamp(13px,4vw,18px); }
   .replay{ right:calc(12px + env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); padding:8px 12px 8px 10px; }
   .endCard{ padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); }
-  .endCard__letter{ width:94vw; height:82vh; padding:22px 16px; }
+  .endCard__letter{ width:calc(100vw - 24px); height:calc(100dvh - 36px); max-height:none; padding:22px 14px 22px 16px; }
   .endCard__scroll{ font-size:1em; }
   .endCard__eyebrow{ font-size:17px; }
   .endCard h2{ max-width:82%; margin-bottom:14px; font-size:clamp(27px,8vw,38px); }
-  .endCard p:not(.endCard__eyebrow):not(.endCard__signoff){ font-size:16px; line-height:1.3; margin-bottom:11px; }
-  .endCard__signoff{ font-size:24px; }
+  .endCard p:not(.endCard__eyebrow):not(.endCard__signoff){ font-size:15px; line-height:1.28; margin-bottom:10px; }
+  .endCard__signoff{ font-size:23px; padding-bottom:20px; }
   .endCard__bouquet{ right:-4px; bottom:calc(2px + env(safe-area-inset-bottom)); font-size:38px; }
   .endCard__scroll{ padding-right:8px; }
   .endCard__scroll > *{ animation-duration:.62s; }

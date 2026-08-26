@@ -41,6 +41,8 @@ const ctx    = canvas.getContext('2d');
 const wishEl = $('wish');
 const bgVideo = $('bgVideo');
 const VIDEO_DURATION = 33.459955;
+const FILM_TIME_SCALE = 4.8;
+const TREE_TIME_SCALE = 3.1;
 let lastVideoTime = 0;
 
 if (bgVideo) {
@@ -378,12 +380,9 @@ function buildScene(){
 }
 
 function drawBackground(){
+  // Leave the canvas transparent so the original video remains the exact
+  // background. The tree, blossoms, petals, and light effects are layered above it.
   ctx.clearRect(0, 0, W, H);
-  ctx.globalAlpha = 0.65;
-  ctx.fillStyle = bgGrad; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  ctx.globalAlpha = 0.5; ctx.fillStyle = groundGrad; ctx.fillRect(0, 0, W, H);
-  ctx.restore();
 }
 
 function drawGodRays(t, intensity){
@@ -524,8 +523,9 @@ window.bdayDone = false;
 
 function treeFrame(now){
   if (!treeStartT){ treeStartT = now; treeLastT = now; }
-  const t  = (now - treeStartT) / 1000;
-  const dt = Math.min(0.05, (now - treeLastT) / 1000); treeLastT = now;
+  const rawDt = Math.min(0.05, (now - treeLastT) / 1000); treeLastT = now;
+  const t  = ((now - treeStartT) / 1000) * TREE_TIME_SCALE;
+  const dt = rawDt * TREE_TIME_SCALE;
 
   const rays = clamp01((t - T.bloomT0) / T.bloomSpan);
 
@@ -851,6 +851,7 @@ function fire(){
   stopBeat();
   cue('release'); cue('whoosh');
   filmTL = buildFilm(shotGeom());
+  filmTL.timeScale(1 / FILM_TIME_SCALE);
   filmTL.play(0);
 }
 
@@ -962,6 +963,7 @@ function resize(){
   if (played && filmTL){
     const at = filmTL.time(); const active = filmTL.isActive();
     filmTL = buildFilm(shotGeom());
+    filmTL.timeScale(1 / FILM_TIME_SCALE);
     filmTL.pause(at);
     if (active) filmTL.play(at);
   } else {

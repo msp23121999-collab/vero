@@ -56,9 +56,9 @@ body{
   width:100%; height:100%;
   object-fit:cover;
   z-index:0;
-  opacity:.17;
-  filter:saturate(.78) contrast(.86) blur(1.4px);
-  mix-blend-mode:soft-light;
+  opacity:.46;
+  filter:saturate(.96) contrast(.98) blur(.6px);
+  mix-blend-mode:normal;
   pointer-events:none;
   user-select:none;
   transition:opacity 1s ease;
@@ -489,7 +489,7 @@ body{
    REDUCED MOTION — skip the film, hand over the finished tree
    ============================================================ */
 @media (prefers-reduced-motion: reduce){
-  .bgVideo{ opacity:.1; }
+  .bgVideo{ opacity:.3; }
   .wingL, .wingR{ animation:none; }
   .hero, .flood, .field, .bloom, .hero__ring{ display:none !important; }
   .wish__eyebrow, .wish__rule, .wish__sub{ opacity:1; transform:none; filter:none; transition:none; }

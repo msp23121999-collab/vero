@@ -590,6 +590,42 @@ body{
 }
 
 /* ============================================================
+   MOBILE — portrait-safe layout for phones
+   ============================================================ */
+@media (max-width:600px){
+  body{ min-height:100dvh; }
+  .scene{ min-height:100dvh; }
+  .audioUnlock{ padding:calc(18px + env(safe-area-inset-top)) 14px calc(22px + env(safe-area-inset-bottom)); }
+  .audioUnlock__card{ width:min(92vw,360px); padding:28px 20px 30px; }
+  .audioUnlock__sigil{ width:62px; height:62px; margin-bottom:15px; }
+  .audioUnlock__heart{ font-size:25px; }
+  .audioUnlock__eyebrow{ font-size:12px; letter-spacing:.12em; }
+  .audioUnlock__title{ font-size:clamp(28px,8.5vw,36px); }
+  .audioUnlock__copy{ font-size:16px; }
+  .audioUnlock__cta{ margin-top:20px; font-size:10px; letter-spacing:.12em; }
+  .hero__eyebrow{ top:11%; font-size:clamp(14px,4.8vw,20px); padding:0 18px; }
+  .targetWrap{ top:29%; }
+  .target{ width:clamp(104px,30vw,150px); }
+  .archery{ width:clamp(108px,31vw,142px); }
+  .hero__hint{ bottom:calc(6.8% + env(safe-area-inset-bottom)); padding:0 18px; font-size:clamp(10px,3.1vw,13px); letter-spacing:.11em; }
+  .headline{ font-size:clamp(42px,14vw,70px); }
+  .kSub{ font-size:clamp(13px,4vw,18px); }
+  .wish{ padding:0 7vw calc(22px + env(safe-area-inset-bottom)); }
+  .wish__hero{ max-width:94vw; font-size:clamp(38px,11vw,68px); line-height:.94; }
+  .wish__eyebrow,.wish__sub{ font-size:clamp(13px,4vw,18px); }
+  .replay{ right:calc(12px + env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); padding:8px 12px 8px 10px; }
+  .endCard{ padding:calc(14px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); }
+  .endCard__letter{ width:94vw; height:74vh; padding:26px 19px; }
+  .endCard__eyebrow{ font-size:17px; }
+  .endCard h2{ max-width:82%; margin-bottom:14px; font-size:clamp(27px,8vw,38px); }
+  .endCard p:not(.endCard__eyebrow):not(.endCard__signoff){ font-size:16px; line-height:1.3; margin-bottom:11px; }
+  .endCard__signoff{ font-size:24px; }
+  .endCard__bouquet{ right:-4px; bottom:calc(2px + env(safe-area-inset-bottom)); font-size:38px; }
+  .endCard__scroll{ animation-name:letterDriftMobile; }
+  @keyframes letterDriftMobile{ 0%{transform:translateY(0)} 100%{transform:translateY(-30%)} }
+}
+
+/* ============================================================
    REDUCED MOTION — skip the film, hand over the finished tree
    ============================================================ */
 @media (prefers-reduced-motion: reduce){

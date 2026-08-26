@@ -25,6 +25,23 @@
       <source src="./video/bg.mp4" type="video/mp4" />
     </video>
 
+    <!-- Audible autoplay is browser-gated. This elegant one-tap veil unlocks sound
+         without exposing play/pause controls; the film continues underneath it. -->
+    <div class="audioUnlock" id="audioUnlock" role="button" tabindex="0"
+         aria-label="Tap once to turn on sound" aria-describedby="audioUnlockCopy">
+      <div class="audioUnlock__wash" aria-hidden="true"></div>
+      <div class="audioUnlock__card">
+        <div class="audioUnlock__sigil" aria-hidden="true">
+          <span class="audioUnlock__orbit"></span>
+          <span class="audioUnlock__heart">♥</span>
+        </div>
+        <p class="audioUnlock__eyebrow">the story is already playing</p>
+        <h2 class="audioUnlock__title">Turn on the sound</h2>
+        <p class="audioUnlock__copy" id="audioUnlockCopy">Tap once to hear the wish unfold.</p>
+        <span class="audioUnlock__cta">tap to continue with sound <span aria-hidden="true">↗</span></span>
+      </div>
+    </div>
+
     <!-- The tree world (Act 4). One canvas; it stays transparent until the
          intro hands off, then it draws its own warm sky + blossom tree. -->
     <canvas id="tree" class="tree" aria-label="A blossom tree grows and blooms into a heart made of petals" role="img"></canvas>

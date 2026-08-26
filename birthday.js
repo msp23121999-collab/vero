@@ -40,6 +40,7 @@ const canvas = $('tree');
 const ctx    = canvas.getContext('2d');
 const wishEl = $('wish');
 const bgVideo = $('bgVideo');
+const audioUnlock = $('audioUnlock');
 const VIDEO_DURATION = 33.459955;
 const FILM_TIME_SCALE = 4.8;
 const TREE_TIME_SCALE = 3.1;
@@ -52,13 +53,21 @@ if (bgVideo) {
   bgVideo.volume = 1;
 
   // Sound autoplay is attempted immediately. If the browser blocks audible
-  // autoplay, the first user gesture unlocks it without adding play/pause UI.
+  // autoplay, the full-screen veil turns the required first gesture into a
+  // beautiful sound unlock without adding play/pause UI.
+  const dismissAudioUnlock = () => {
+    audioUnlock?.classList.add('is-unlocked');
+    audioUnlock?.setAttribute('aria-hidden', 'true');
+    audioUnlock?.setAttribute('tabindex', '-1');
+  };
   const unlockVideoAudio = () => {
     bgVideo.muted = false;
     bgVideo.volume = 1;
-    bgVideo.play().catch(() => {});
+    bgVideo.play().then(dismissAudioUnlock).catch(() => {});
   };
-  bgVideo.play().catch(() => {
+  bgVideo.play().then(() => {
+    if (!bgVideo.muted) dismissAudioUnlock();
+  }).catch(() => {
     bgVideo.muted = true;
     bgVideo.play().catch(() => {});
   });

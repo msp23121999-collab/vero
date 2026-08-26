@@ -65,6 +65,41 @@ body{
 }
 
 /* ============================================================
+   ACT 5 — FINAL LETTER CARD, BOUQUET + FALLING ROSES
+   ============================================================ */
+.endCard{
+  position:absolute; inset:0; z-index:12; display:grid; place-items:center;
+  padding:clamp(18px,4vw,48px); overflow:hidden; color:#4e2638;
+  background:linear-gradient(135deg,rgba(255,246,238,.96),rgba(250,214,215,.94) 48%,rgba(246,198,177,.92));
+  opacity:0; visibility:hidden; pointer-events:none;
+  transform:scale(1.04);
+}
+.endCard.is-in{ opacity:1; visibility:visible; transform:scale(1); pointer-events:auto; }
+.endCard__letter{
+  position:relative; z-index:2; width:min(88vw,760px); height:min(69vh,590px);
+  padding:clamp(22px,4vw,46px) clamp(22px,5vw,64px);
+  border:1px solid rgba(141,55,81,.28); background:rgba(255,249,243,.74);
+  box-shadow:0 24px 80px rgba(113,37,63,.2), inset 0 0 0 8px rgba(255,255,255,.16);
+  backdrop-filter:blur(2px);
+}
+.endCard__letter::before,.endCard__letter::after{ content:""; position:absolute; pointer-events:none; border:1px solid rgba(180,86,102,.2); }
+.endCard__letter::before{ inset:12px; }
+.endCard__letter::after{ inset:18px; border-style:dashed; opacity:.55; }
+.endCard__scroll{ position:relative; z-index:1; height:100%; overflow:hidden; animation:letterDrift 10s 1.1s ease-in-out forwards; }
+.endCard__eyebrow{ margin-bottom:10px; font:italic 500 clamp(16px,2vw,24px)/1.1 "Cormorant Garamond",serif; color:#9e3f5c; letter-spacing:.05em; }
+.endCard h2{ margin-bottom:18px; font:600 clamp(28px,4vw,48px)/1.04 "Fraunces",serif; color:#9e3153; }
+.endCard p:not(.endCard__eyebrow):not(.endCard__signoff){ margin-bottom:13px; font:500 clamp(15px,1.65vw,20px)/1.35 "Cormorant Garamond",serif; }
+.endCard__signoff{ margin-top:22px; text-align:right; font:italic 500 clamp(19px,2.2vw,28px)/1.2 "Great Vibes",cursive; color:#9e3153; }
+.endCard__bouquet{ position:absolute; z-index:3; right:clamp(4px,3vw,42px); bottom:clamp(0px,2vw,24px); display:flex; align-items:flex-end; gap:2px; font-size:clamp(28px,5vw,62px); filter:drop-shadow(0 8px 10px rgba(107,35,54,.2)); transform:rotate(-7deg); }
+.endCard__bouquet span:nth-child(2){ transform:translateY(12px) rotate(12deg); }
+.endCard__bouquet span:nth-child(3){ transform:translateY(5px) scale(.82); }
+.endCard__bouquet span:nth-child(4){ transform:translateY(16px) rotate(-12deg); }
+.endCard__rain{ position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
+.endCard__rose{ position:absolute; top:-12%; opacity:0; font-size:clamp(18px,3vw,34px); filter:drop-shadow(0 4px 4px rgba(120,35,54,.18)); animation:roseFall var(--fall,7s) var(--delay,0s) ease-in forwards; }
+@keyframes roseFall{0%{opacity:0;transform:translate3d(0,-12vh,0) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate3d(var(--drift),115vh,0) rotate(380deg)}}
+@keyframes letterDrift{0%{transform:translateY(0)}100%{transform:translateY(-34%)}}
+
+/* ============================================================
    TAP-TO-UNLOCK AUDIO VEIL — sound unlock without playback controls
    ============================================================ */
 .audioUnlock{
@@ -560,6 +595,8 @@ body{
 @media (prefers-reduced-motion: reduce){
   .bgVideo{ opacity:1; }
   .celebration__piece{ animation:none; display:none; }
+  .endCard__scroll{ animation:none; }
+  .endCard__rose{ animation:none; display:none; }
   .wingL, .wingR{ animation:none; }
   .hero, .flood, .field, .bloom, .hero__ring{ display:none !important; }
   .wish__eyebrow, .wish__rule, .wish__sub{ opacity:1; transform:none; filter:none; transition:none; }

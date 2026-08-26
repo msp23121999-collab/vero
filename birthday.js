@@ -42,13 +42,48 @@ const wishEl = $('wish');
 const bgVideo = $('bgVideo');
 const audioUnlock = $('audioUnlock');
 const celebration = $('celebration');
+const endCard = $('endCard');
+const endCardRain = $('endCardRain');
 const VIDEO_DURATION = 33.459955;
 const FILM_TIME_SCALE = 4.8;
 const TREE_TIME_SCALE = 3.1;
 let lastVideoTime = 0;
+let endCardTimer = null;
+let endCardShown = false;
+
+function launchEndCard(){
+  if (!endCard || endCardShown) return;
+  endCardShown = true;
+  endCard.classList.add('is-in');
+  endCard.setAttribute('aria-hidden', 'false');
+  if (endCardRain) {
+    endCardRain.replaceChildren();
+    const roses = ['🌹', '🌸', '🌷', '✿', '🌹', '🌺'];
+    for (let i = 0; i < 28; i += 1) {
+      const rose = document.createElement('span');
+      rose.className = 'endCard__rose';
+      rose.textContent = roses[i % roses.length];
+      rose.style.left = `${Math.random() * 100}%`;
+      rose.style.setProperty('--drift', `${(Math.random() - 0.5) * 28}vw`);
+      rose.style.setProperty('--delay', `${Math.random() * 1.8}s`);
+      rose.style.setProperty('--fall', `${6.4 + Math.random() * 3.2}s`);
+      endCardRain.appendChild(rose);
+    }
+  }
+  announce('A final birthday letter is now open.');
+  endCardTimer = window.setTimeout(resetAll, 10000);
+}
+
+function hideEndCard(){
+  if (endCardTimer) { window.clearTimeout(endCardTimer); endCardTimer = null; }
+  endCardShown = false;
+  endCard?.classList.remove('is-in');
+  endCard?.setAttribute('aria-hidden', 'true');
+  endCardRain?.replaceChildren();
+}
 
 if (bgVideo) {
-  bgVideo.loop = true;
+  bgVideo.loop = false;
   bgVideo.muted = false;
   bgVideo.defaultMuted = false;
   bgVideo.volume = 1;
@@ -98,14 +133,11 @@ if (bgVideo) {
     window.addEventListener(eventName, unlockVideoAudio, { passive: true });
   });
 
-  // Keep the film and video on one uninterrupted cycle. The visual film is
-  // intentionally shorter, then the blossom tree holds until the 33-second
-  // video wraps and the whole experience starts again automatically.
-  bgVideo.addEventListener('timeupdate', () => {
-    if (lastVideoTime > VIDEO_DURATION * 0.82 && bgVideo.currentTime < 0.8) {
-      resetAll();
-    }
-    lastVideoTime = bgVideo.currentTime;
+  // The video plays once at full length, then the final letter card takes over
+  // for ten seconds before resetAll starts a fresh cinematic cycle.
+  bgVideo.addEventListener('ended', () => {
+    bgVideo.pause();
+    launchEndCard();
   });
 }
 
@@ -962,6 +994,7 @@ function armReplay(){
 /* back to Act 1, ready to be drawn again */
 function resetAll(){
   if (autoFireTimer) { autoFireTimer.kill(); autoFireTimer = null; }
+  hideEndCard();
   treeStop();
   announce('The card is ready. Drag the bow away from the heart, then release.');
   showWish(false);

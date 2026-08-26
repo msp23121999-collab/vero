@@ -59,14 +59,15 @@ function launchEndCard(){
   if (endCardRain) {
     endCardRain.replaceChildren();
     const roses = ['🌹', '🌸', '🌷', '✿', '🌹', '🌺'];
-    for (let i = 0; i < 28; i += 1) {
+    for (let i = 0; i < 24; i += 1) {
       const rose = document.createElement('span');
       rose.className = 'endCard__rose';
       rose.textContent = roses[i % roses.length];
       rose.style.left = `${Math.random() * 100}%`;
       rose.style.setProperty('--drift', `${(Math.random() - 0.5) * 28}vw`);
-      rose.style.setProperty('--delay', `${Math.random() * 1.8}s`);
-      rose.style.setProperty('--fall', `${6.4 + Math.random() * 3.2}s`);
+      rose.style.setProperty('--delay', `${Math.random() * 2.4}s`);
+      rose.style.setProperty('--fall', `${8.2 + Math.random() * 3.2}s`);
+      rose.style.setProperty('--size', `${18 + Math.random() * 18}px`);
       endCardRain.appendChild(rose);
     }
   }

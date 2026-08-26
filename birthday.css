@@ -106,7 +106,7 @@ body{
 .endCard__bouquet span:nth-child(3){ transform:translateY(5px) scale(.82); }
 .endCard__bouquet span:nth-child(4){ transform:translateY(16px) rotate(-12deg); }
 .endCard__rain{ position:absolute; inset:0; z-index:4; pointer-events:none; overflow:hidden; }
-.endCard__rose{ position:absolute; top:-12%; opacity:0; font-size:clamp(18px,3vw,34px); filter:drop-shadow(0 4px 4px rgba(120,35,54,.18)); animation:roseFall var(--fall,7s) var(--delay,0s) ease-in forwards; }
+.endCard__rose{   position:absolute; top:-12%; opacity:0; font-size:var(--size,clamp(18px,3vw,34px)); filter:drop-shadow(0 4px 4px rgba(120,35,54,.18)); animation:roseFall var(--fall,9s) var(--delay,0s) ease-in-out forwards; }
 @keyframes roseFall{0%{opacity:0;transform:translate3d(0,-12vh,0) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate3d(var(--drift),115vh,0) rotate(380deg)}}
 @keyframes letterDrift{0%{transform:translateY(0)}100%{transform:translateY(-34%)}}
 

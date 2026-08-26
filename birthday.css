@@ -56,8 +56,11 @@ body{
   width:100%; height:100%;
   object-fit:cover;
   z-index:0;
-  opacity:0.85;
+  opacity:.17;
+  filter:saturate(.78) contrast(.86) blur(1.4px);
+  mix-blend-mode:soft-light;
   pointer-events:none;
+  user-select:none;
   transition:opacity 1s ease;
 }
 
@@ -160,8 +163,12 @@ body{
   will-change:transform;
 }
 .archery:active{ cursor:grabbing; }
-.archery:focus-visible{ outline:none; }
-.archery:focus-visible .bow{ filter:drop-shadow(0 0 0 3px rgba(255,255,255,.85)) drop-shadow(0 10px 18px rgba(120,50,20,.4)); }
+.archery:focus-visible{
+  outline:3px solid rgba(255,255,255,.95);
+  outline-offset:6px;
+  border-radius:12px;
+}
+.archery:focus-visible .bow{ filter:drop-shadow(0 10px 18px rgba(120,50,20,.4)); }
 .bow{
   display:block; width:100%; height:auto;
   filter:drop-shadow(0 12px 18px rgba(90,40,15,.3));
@@ -234,7 +241,7 @@ body{
   pointer-events:none;
   overflow:hidden;
   background:
-    radial-gradient(120% 100% at 50% 8%, #d5265f 0%, var(--rose) 42%, var(--rose-deep) 78%, var(--wine) 100%);
+    radial-gradient(120% 100% at 50% 8%, rgba(213,38,95,.78) 0%, rgba(212,35,92,.78) 42%, rgba(168,15,67,.82) 78%, rgba(110,10,49,.86) 100%);
   color:#fff;
 }
 .blob{
@@ -382,8 +389,9 @@ body{
 }
 .wish__hero{
   font-family:"Great Vibes", cursive; font-weight:400;
-  font-size:clamp(40px, 9.6vw, 86px);
+  font-size:clamp(36px, 8.8vw, 82px);
   line-height:.98; margin:-.02em 0 .06em;
+  letter-spacing:.01em;
   /* one consistent rose, top-lit — every letter reads the same (no per-glyph
      colour shift, which is what made the old rose→gold version look messy).
      Deep enough to hold up against the tree's bright bloom behind it. */
@@ -463,14 +471,26 @@ body{
 }
 .grade__grain{
   position:absolute; inset:0;
-  background:url('/textures/grain.png') repeat;
-  background-size:300px; opacity:.05; mix-blend-mode:overlay;
+  background-image:
+    radial-gradient(rgba(255,255,255,.22) .6px, transparent .8px),
+    radial-gradient(rgba(20,0,10,.16) .6px, transparent .8px);
+  background-position:0 0, 3px 4px;
+  background-size:7px 7px, 11px 11px;
+  opacity:.08; mix-blend-mode:overlay;
+}
+
+.no-script{
+  position:fixed; inset:0; z-index:20; display:grid; place-items:center;
+  padding:2rem; background:#fff6ee; color:#6e0a31;
+  font:600 1.1rem/1.5 Georgia, serif; text-align:center;
 }
 
 /* ============================================================
    REDUCED MOTION — skip the film, hand over the finished tree
    ============================================================ */
 @media (prefers-reduced-motion: reduce){
+  .bgVideo{ opacity:.1; }
+  .wingL, .wingR{ animation:none; }
   .hero, .flood, .field, .bloom, .hero__ring{ display:none !important; }
   .wish__eyebrow, .wish__rule, .wish__sub{ opacity:1; transform:none; filter:none; transition:none; }
   .wish__hero{ clip-path:none; filter:drop-shadow(0 0 5px rgba(255,252,248,.98)) drop-shadow(0 2px 4px rgba(130,18,55,.5)) drop-shadow(0 4px 14px rgba(150,28,70,.32)); }

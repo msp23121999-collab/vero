@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Happy Birthday ♥ — a little film</title>
   <meta name="description" content="A cinematic birthday film in four acts: a beating heart you open with a tap, a rush of colour, a kinetic wish, and a tree that blooms into a heart of petals." />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#f7e7dc" />
-  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="icon" type="image/png" href="./favicon.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -18,12 +20,9 @@
 <body>
   <main class="scene">
 
-    <!-- Background Video for cinematic ambience -->
-    <video id="bgVideo" class="bgVideo" autoplay loop muted playsinline aria-hidden="true">
-      <source src="/video/bg.mp4" type="video/mp4" />
+    <!-- The 33-second cinematic layer runs continuously behind the live UI. -->
+    <video id="bgVideo" class="bgVideo" autoplay loop playsinline preload="auto" aria-hidden="true">
       <source src="./video/bg.mp4" type="video/mp4" />
-      <source src="/video/I%20Think%20They%20Call%20This%20Love%20(lyrics)%20Aesthetic%20Status%20%20Love%20Status%20%23edit%20%23aestheic%20%23lyrics_1080p.mp4" type="video/mp4" />
-      <source src="./media/demo-silent.mp4" type="video/mp4" />
     </video>
 
     <!-- The tree world (Act 4). One canvas; it stays transparent until the
@@ -70,7 +69,8 @@
            placed lower-left and rotated by JS to aim at the heart, so the shot
            travels on a diagonal. A real control: role=button + keyboard drag. -->
       <div class="archery" id="archery" role="button" tabindex="0"
-           aria-label="Draw the bow and release to send the arrow to the heart">
+           aria-label="Draw the bow and release to send the arrow to the heart"
+           aria-describedby="hint interactionStatus" aria-keyshortcuts="Enter Space">
 
           <!-- aim line, inside the rig so it points straight at the heart -->
           <div class="aim" id="aim" aria-hidden="true"></div>
@@ -193,7 +193,7 @@
           <path class="uline__path" d="M8 16C56 7 132 4 178 6c30 1 78 5 114 12-40 3-108 4-176 3"
                 stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <p class="kSub" id="kSub">to someone worth celebrating</p>
+        <p class="kSub" id="kSub">Veronika &nbsp;•&nbsp; by Surya</p>
       </div>
 
       <div class="bar bar--top" id="barTop"></div>
@@ -205,10 +205,10 @@
 
     <!-- ACT 4 — THE HAND-LETTERED WISH (over the tree) ------------------------ -->
     <div class="wish" id="wish" aria-hidden="true">
-      <p class="wish__eyebrow" id="wEyebrow">and&hellip; make it count</p>
-      <div class="wish__heroWrap"><h1 class="wish__hero" id="wHero">Happy Birthday</h1></div>
+      <p class="wish__eyebrow" id="wEyebrow">a little wish by Surya</p>
+      <div class="wish__heroWrap"><h1 class="wish__hero" id="wHero">Happy Birthday Veronika</h1></div>
       <span class="wish__rule" id="wRule"></span>
-      <p class="wish__sub" id="wSub">here&rsquo;s to a year that blooms</p>
+      <p class="wish__sub" id="wSub">may your year bloom beautifully</p>
     </div>
 
     <!-- Play the film again once it has settled. -->
@@ -224,10 +224,15 @@
       <div class="grade__vignette"></div>
       <div class="grade__grain"></div>
     </div>
+    <p class="sr-only" id="interactionStatus" aria-live="polite" aria-atomic="true">The card is ready. Drag the bow away from the heart, then release.</p>
   </main>
 
+  <noscript>
+    <div class="no-script">Please enable JavaScript to experience this birthday film.</div>
+  </noscript>
+
   <!-- Accessible equivalent for reduced-motion + screen readers. -->
-  <p class="sr-only">Happy Birthday. Here&rsquo;s to a wonderful year ahead.</p>
+  <p class="sr-only">Happy Birthday, Veronika. A birthday wish by Surya.</p>
 
   <script type="module" src="./birthday.js"></script>
 </body>

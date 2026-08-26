@@ -1,5 +1,8 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  base: '/',
+  base: process.env.NODE_ENV === 'production' ? '/vero/' : '/',
+  server: {
+    allowedHosts: ['.manus.computer'],
+  },
 })

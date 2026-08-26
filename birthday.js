@@ -40,37 +40,38 @@ const canvas = $('tree');
 const ctx    = canvas.getContext('2d');
 const wishEl = $('wish');
 const bgVideo = $('bgVideo');
+const VIDEO_DURATION = 33.459955;
+let lastVideoTime = 0;
 
 if (bgVideo) {
   bgVideo.loop = true;
-  bgVideo.volume = 1.0;
+  bgVideo.muted = false;
+  bgVideo.defaultMuted = false;
+  bgVideo.volume = 1;
 
-  // Unmute and play sound as soon as the user interacts with the page
-  const enableSoundAndPlay = () => {
+  // Sound autoplay is attempted immediately. If the browser blocks audible
+  // autoplay, the first user gesture unlocks it without adding play/pause UI.
+  const unlockVideoAudio = () => {
     bgVideo.muted = false;
-    if (bgVideo.paused) {
-      bgVideo.play().catch(() => {});
-    }
+    bgVideo.volume = 1;
+    bgVideo.play().catch(() => {});
   };
-
-  // Initial play attempt (muted first if required by browser policy, then unmute on interaction)
   bgVideo.play().catch(() => {
     bgVideo.muted = true;
     bgVideo.play().catch(() => {});
   });
-
-  // Enable full sound on any user interaction anywhere on the website
-  ['click', 'pointerdown', 'touchstart', 'keydown'].forEach((evt) => {
-    window.addEventListener(evt, enableSoundAndPlay, { passive: true });
+  ['pointerdown', 'keydown', 'touchstart'].forEach((eventName) => {
+    window.addEventListener(eventName, unlockVideoAudio, { passive: true });
   });
 
-  // Ensure video NEVER pauses or stops: auto-resume if paused or ended
-  bgVideo.addEventListener('pause', () => {
-    bgVideo.play().catch(() => {});
-  });
-  bgVideo.addEventListener('ended', () => {
-    bgVideo.currentTime = 0;
-    bgVideo.play().catch(() => {});
+  // Keep the film and video on one uninterrupted cycle. The visual film is
+  // intentionally shorter, then the blossom tree holds until the 33-second
+  // video wraps and the whole experience starts again automatically.
+  bgVideo.addEventListener('timeupdate', () => {
+    if (lastVideoTime > VIDEO_DURATION * 0.82 && bgVideo.currentTime < 0.8) {
+      resetAll();
+    }
+    lastVideoTime = bgVideo.currentTime;
   });
 }
 
@@ -101,6 +102,11 @@ const barBot  = $('barBot');
 const uline   = $('uline').querySelector('.uline__path');
 const bloom   = $('bloom');
 const replay  = $('replay');
+const interactionStatus = $('interactionStatus');
+
+function announce(message){
+  if (interactionStatus) interactionStatus.textContent = message;
+}
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isRecord     = new URLSearchParams(location.search).has('record');
@@ -539,7 +545,8 @@ function treeFrame(now){
   showWish(t >= T.noteStart);
 
   if (!window.bdayDone && t >= T.done) window.bdayDone = true;
-  if (!replayArmed && t >= T.done + 1.0){ replayArmed = true; armReplay(); }
+  // The video controls the full 33-second cycle; do not interrupt it with a replay button.
+  if (replayArmed){ replayArmed = false; replay.hidden = true; }
 
   treeRAF = requestAnimationFrame(treeFrame);
 }
@@ -833,10 +840,13 @@ function buildFilm(m){
 
 /* --- draw / release interaction -------------------------------------------- */
 let played = false, drawing = false, startPX = 0, startPY = 0, startDraw = 0;
+let autoFireTimer = null;
 
 function fire(){
   if (played) return;
   played = true;
+  archery.setAttribute('aria-disabled', 'true');
+  announce('The arrow is on its way. Your birthday wish is opening.');
   drawing = false;
   stopBeat();
   cue('release'); cue('whoosh');
@@ -851,6 +861,7 @@ function springBack(){
 
 function autoFire(){
   if (played) return;
+  announce('Drawing the bow. Release to open the birthday wish.');
   recT0 = performance.now(); cue('draw');       // t=0 of the soundtrack
   gsap.to({ d: curDraw }, {
     d: maxDraw * 0.94, duration: 0.62, ease: 'power2.inOut',
@@ -902,19 +913,33 @@ function enter(){
     .to(archery,  { opacity: 1, scale: 1, duration: 0.8, ease: 'power3.out' }, 0.28)
     .to(eyebrow,  { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.4)
     .to(hint,     { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.7);
+
+  // The film is fully automated: once the invitation settles, draw and release
+  // the bow without requiring a second action from the visitor.
+  autoFireTimer = gsap.delayedCall(1.9, autoFire);
 }
 
 function armReplay(){
   replay.hidden = false;
+  replay.setAttribute('aria-label', 'Play the birthday film again');
+  announce('Your birthday wish is ready. Select Again to replay the film.');
   requestAnimationFrame(() => replay.classList.add('is-shown'));
 }
 
 /* back to Act 1, ready to be drawn again */
 function resetAll(){
+  if (autoFireTimer) { autoFireTimer.kill(); autoFireTimer = null; }
   treeStop();
+  announce('The card is ready. Drag the bow away from the heart, then release.');
   showWish(false);
   window.bdayDone = false; replayArmed = false;
   replay.classList.remove('is-shown'); replay.hidden = true;
+  if (bgVideo) {
+    lastVideoTime = 0;
+    bgVideo.currentTime = 0;
+    bgVideo.play().catch(() => {});
+  }
+  archery.removeAttribute('aria-disabled');
   if (filmTL){ filmTL.pause(0); }
   gsap.set([flood, bloom], { autoAlpha: 0 });
   gsap.set(field, { autoAlpha: 0 });

@@ -41,6 +41,7 @@ const ctx    = canvas.getContext('2d');
 const wishEl = $('wish');
 const bgVideo = $('bgVideo');
 const audioUnlock = $('audioUnlock');
+const celebration = $('celebration');
 const VIDEO_DURATION = 33.459955;
 const FILM_TIME_SCALE = 4.8;
 const TREE_TIME_SCALE = 3.1;
@@ -55,6 +56,22 @@ if (bgVideo) {
   // Sound autoplay is attempted immediately. If the browser blocks audible
   // autoplay, the full-screen veil turns the required first gesture into a
   // beautiful sound unlock without adding play/pause UI.
+  const launchCelebration = () => {
+    if (!celebration || reduceMotion) return;
+    celebration.replaceChildren();
+    const colors = ['#ffcf6a', '#ff7d9b', '#fff3ea', '#e8a23d', '#f7a7b9'];
+    for (let i = 0; i < 34; i += 1) {
+      const piece = document.createElement('span');
+      piece.className = 'celebration__piece';
+      piece.style.setProperty('--x', `${42 + Math.random() * 16}vw`);
+      piece.style.setProperty('--dx', `${(Math.random() - 0.5) * 70}vw`);
+      piece.style.setProperty('--delay', `${Math.random() * 180}ms`);
+      piece.style.setProperty('--size', `${6 + Math.random() * 8}px`);
+      piece.style.setProperty('--color', colors[i % colors.length]);
+      celebration.appendChild(piece);
+    }
+    window.setTimeout(() => celebration.replaceChildren(), 3000);
+  };
   const dismissAudioUnlock = () => {
     audioUnlock?.classList.add('is-unlocked');
     audioUnlock?.setAttribute('aria-hidden', 'true');
@@ -63,10 +80,16 @@ if (bgVideo) {
   const unlockVideoAudio = () => {
     bgVideo.muted = false;
     bgVideo.volume = 1;
-    bgVideo.play().then(dismissAudioUnlock).catch(() => {});
+    bgVideo.play().then(() => {
+      launchCelebration();
+      dismissAudioUnlock();
+    }).catch(() => {});
   };
   bgVideo.play().then(() => {
-    if (!bgVideo.muted) dismissAudioUnlock();
+    if (!bgVideo.muted) {
+      launchCelebration();
+      dismissAudioUnlock();
+    }
   }).catch(() => {
     bgVideo.muted = true;
     bgVideo.play().catch(() => {});

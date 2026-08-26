@@ -112,6 +112,28 @@ body{
 @keyframes audioOrbit{to{transform:rotate(360deg)}}
 
 /* ============================================================
+   AUDIO-UNLOCK CELEBRATION — lightweight floating confetti
+   ============================================================ */
+.celebration{
+  position:absolute; inset:0; z-index:30; pointer-events:none; overflow:hidden;
+}
+.celebration__piece{
+  --x:50vw; --dx:0px; --delay:0ms; --size:10px; --color:#ffcf6a;
+  position:absolute; left:var(--x); top:52%; width:var(--size); height:calc(var(--size) * 1.55);
+  background:var(--color); border-radius:999px 999px 45% 45%;
+  opacity:0; transform:translate(-50%,0) rotate(0deg);
+  animation:celebrateFloat 2.5s var(--delay) cubic-bezier(.15,.75,.2,1) forwards;
+  box-shadow:0 0 12px color-mix(in srgb, var(--color) 55%, transparent);
+}
+.celebration__piece:nth-child(3n){ border-radius:50%; }
+.celebration__piece:nth-child(4n){ border-radius:2px; transform:translate(-50%,0) rotate(35deg); }
+@keyframes celebrateFloat{
+  0%{ opacity:0; transform:translate(-50%,10px) rotate(0deg) scale(.5); }
+  12%{ opacity:.95; }
+  100%{ opacity:0; transform:translate(calc(-50% + var(--dx)), calc(-1 * min(58vh,520px))) rotate(500deg) scale(1); }
+}
+
+/* ============================================================
    THE TREE CANVAS (Act 4) — z1, transparent until it plays
    ============================================================ */
 .tree{
@@ -537,6 +559,7 @@ body{
    ============================================================ */
 @media (prefers-reduced-motion: reduce){
   .bgVideo{ opacity:1; }
+  .celebration__piece{ animation:none; display:none; }
   .wingL, .wingR{ animation:none; }
   .hero, .flood, .field, .bloom, .hero__ring{ display:none !important; }
   .wish__eyebrow, .wish__rule, .wish__sub{ opacity:1; transform:none; filter:none; transition:none; }
